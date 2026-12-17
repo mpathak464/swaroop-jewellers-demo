@@ -79,6 +79,42 @@ function showCampaign(index){
  document.querySelector("#campaign-count").textContent=String(campaign+1).padStart(2,"0")+" / 03";
  document.querySelector("#campaign-name").textContent=item.label;
 }
-document.querySelector("#previous-hero").addEventListener("click",()=>showCampaign(campaign-1));
-document.querySelector("#next-hero").addEventListener("click",()=>showCampaign(campaign+1));
+
+const HERO_INTERVAL_MS = 2000;
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const autoplayButton = document.querySelector("#hero-autoplay");
+const autoplayIcon = autoplayButton.querySelector("span");
+const campaignCount = document.querySelector("#campaign-count");
+let autoplayEnabled = !motion.matches;
+let heroTimer = null;
+function syncHeroAutoplay() {
+  if (heroTimer !== null) window.clearInterval(heroTimer);
+  heroTimer = null;
+  if (autoplayEnabled && !document.hidden) {
+    heroTimer = window.setInterval(() => showCampaign(campaign + 1), HERO_INTERVAL_MS);
+  }
+  autoplayButton.setAttribute("aria-label", autoplayEnabled ? "Pause automatic banner rotation" : "Play automatic banner rotation");
+  autoplayIcon.textContent = autoplayEnabled ? "Ⅱ" : "▶";
+  campaignCount.setAttribute("aria-live", autoplayEnabled ? "off" : "polite");
+}
+function stepHero(delta) {
+  showCampaign(campaign + delta);
+  syncHeroAutoplay();
+}
+document.querySelector("#previous-hero").addEventListener("click", () => stepHero(-1));
+document.querySelector("#next-hero").addEventListener("click", () => stepHero(1));
+autoplayButton.addEventListener("click", () => {
+  autoplayEnabled = !autoplayEnabled;
+  syncHeroAutoplay();
+});
+document.addEventListener("visibilitychange", syncHeroAutoplay);
+if (typeof motion.addEventListener === "function") {
+  motion.addEventListener("change", event => {
+    if (event.matches) {
+      autoplayEnabled = false;
+      syncHeroAutoplay();
+    }
+  });
+}
+syncHeroAutoplay();
 heroLink.addEventListener("click",()=>filter(campaigns[campaign].filter));

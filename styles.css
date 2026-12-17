@@ -46,3 +46,5 @@
 @media(max-width:780px){.type-grid{grid-template-columns:1fr}.type-image img{max-height:247px}.type-section{padding:48px 0}.occasion{gap:22px}}
 @media(max-width:540px){.header nav{gap:clamp(10px,4.2vw,23px);font-size:12px}.type-grid{gap:12px;margin-top:19px}.type{grid-template-columns:1fr 1fr}.type-image img{min-height:184px;max-height:210px}.type-copy{padding:12px}.type-copy h3{font-size:25px}.type-copy>p:not(.type-num){font-size:12px}.occasion{grid-template-columns:1fr;padding:42px 0 0;gap:18px}}
 @media(prefers-reduced-motion:reduce){.type-image img{transition:none}}
+
+.hero-gallery .hero-autoplay{margin-inline-start:1px;border-inline-start-color:#ddbe8259;font-size:15px}
