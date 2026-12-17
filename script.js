@@ -8,7 +8,9 @@ const designs = {
   bangles: ["Gold Bangles","Sculpted bangles styled as a small, warm-toned stack."],
   "diamond-drops": ["Diamond Drops","Chandelier earrings with fine settings and a soft blush backdrop. A concept for evening wear."],
   kadas: ["Heirloom Kadas","Two carved gold cuffs with raised detailing, styled to show their profile."],
-  pearls: ["Pearls in Bloom","Softly irregular cream pearls with a discreet clasp. A concept for understated occasion jewellery."]
+  pearls: ["Pearls in Bloom","Softly irregular cream pearls with a discreet clasp. A concept for understated occasion jewellery."],
+  "stack-rings": ["Stackable Rings","A study in slim gold and diamond bands, designed to show how individual shapes can be combined."],
+  "layer-chains": ["Layering Chains","Three different link styles with a small coin pendant. An illustration of lengths and textures you can layer."]
 };
 const cards=[...document.querySelectorAll(".card")], filters=[...document.querySelectorAll("[data-filter]")];
 const dialog=document.querySelector("#product"), save=document.querySelector("#save-design"), list=document.querySelector("#saved-list");
