@@ -5,7 +5,10 @@ const designs = {
   polki: ["The Bridal Edit","A polki-style choker with pearl drops and wedding-day styling in deep plum."],
   day: ["Everyday Gold","A fine chain and understated hoops for a lighter jewellery look."],
   jhumka: ["Signature Jhumkas","A close look at a gold jhumka with a tiered silhouette and delicate bead detail."],
-  bangles: ["Gold Bangles","Sculpted bangles styled as a small, warm-toned stack."]
+  bangles: ["Gold Bangles","Sculpted bangles styled as a small, warm-toned stack."],
+  "diamond-drops": ["Diamond Drops","Chandelier earrings with fine settings and a soft blush backdrop. A concept for evening wear."],
+  kadas: ["Heirloom Kadas","Two carved gold cuffs with raised detailing, styled to show their profile."],
+  pearls: ["Pearls in Bloom","Softly irregular cream pearls with a discreet clasp. A concept for understated occasion jewellery."]
 };
 const cards=[...document.querySelectorAll(".card")], filters=[...document.querySelectorAll("[data-filter]")];
 const dialog=document.querySelector("#product"), save=document.querySelector("#save-design"), list=document.querySelector("#saved-list");
@@ -15,7 +18,7 @@ try { const cached=JSON.parse(localStorage.getItem("swaroop-shortlist")||"[]"); 
 function filter(key){
  filters.forEach(b=>{const on=b.dataset.filter===key;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
  let n=0; cards.forEach(c=>{c.hidden=key!=="all"&&!c.dataset.tags.split(" ").includes(key);if(!c.hidden)n++;});
- document.querySelector("#filter-status").textContent=n+" designs shown";
+ document.querySelector("#filter-status").textContent=n+(n===1?" design shown":" designs shown");
 }
 function render(){
  try { localStorage.setItem("swaroop-shortlist",JSON.stringify(saved)); } catch (_) {}
@@ -49,3 +52,31 @@ dialog.addEventListener("close",()=>{opener?.focus();chosen=null;});
 save.addEventListener("click",()=>{if(!chosen)return;const remove=saved.includes(chosen);saved=remove?saved.filter(x=>x!==chosen):[...saved,chosen];render();document.querySelector("#save-status").textContent=remove?"Design removed.":"Design saved.";});
 copy.addEventListener("click",async()=>{const txt="Swaroop Jewellers shortlist: "+saved.map(key=>designs[key][0]).join(", ");try{await navigator.clipboard.writeText(txt);status.textContent="Shortlist copied.";}catch(_){status.textContent=txt;}});
 render();
+
+const campaigns=[
+  {label:"Heritage",image:"01-jade-heritage",alt:"Woman in emerald silk wearing an intricately worked gold necklace",eyebrow:"THE HERITAGE EDIT",title:["Gold, with","a story to tell."],intro:"From the first pair of jhumkas to the necklace you’ll wear on your wedding day.",link:"Explore collections",filter:"all",theme:"heritage"},
+  {label:"Diamonds",image:"02-blush-diamond",alt:"Woman in rose organza wearing a fine diamond necklace",eyebrow:"THE DIAMOND EDIT",title:["A little","more light."],intro:"Solitaire rings and fine diamond drops. Clean lines, with room for the stones to shine.",link:"Explore diamonds",filter:"diamond",theme:"diamond"},
+  {label:"Festive",image:"06-indigo-festive",alt:"Woman in indigo silk wearing a detailed pair of gold jhumkas",eyebrow:"THE FESTIVE EDIT",title:["Dress for","the occasion."],intro:"Gold jhumkas, sculpted kadas and pieces to wear long after the celebrations.",link:"Explore gold",filter:"gold",theme:"festive"},
+];
+let campaign=0;
+const hero=document.querySelector(".hero");
+const heroImage=document.querySelector("#featured-photo");
+const heroTitle=document.querySelector("#hero-title");
+const heroLink=document.querySelector("#hero-link");
+function showCampaign(index){
+ campaign=(index+campaigns.length)%campaigns.length;
+ const item=campaigns[campaign];
+ hero.dataset.campaign=item.theme;
+ heroImage.src="assets/"+item.image+".webp";
+ heroImage.alt=item.alt;
+ document.querySelector("#featured-eyebrow").textContent=item.eyebrow;
+ heroTitle.firstChild.nodeValue=item.title[0];
+ heroTitle.querySelector("i").textContent=item.title[1];
+ document.querySelector("#featured-intro").textContent=item.intro;
+ document.querySelector("#hero-link-label").textContent=item.link;
+ document.querySelector("#campaign-count").textContent=String(campaign+1).padStart(2,"0")+" / 03";
+ document.querySelector("#campaign-name").textContent=item.label;
+}
+document.querySelector("#previous-hero").addEventListener("click",()=>showCampaign(campaign-1));
+document.querySelector("#next-hero").addEventListener("click",()=>showCampaign(campaign+1));
+heroLink.addEventListener("click",()=>filter(campaigns[campaign].filter));

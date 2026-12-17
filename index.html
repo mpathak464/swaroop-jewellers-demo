@@ -21,19 +21,23 @@
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <img class="hero-image" src="assets/01-jade-heritage.webp" alt="A woman in emerald silk wearing an intricately worked gold necklace" width="1672" height="941" fetchpriority="high">
+  <img id="featured-photo" class="hero-image" src="assets/01-jade-heritage.webp" alt="A woman in emerald silk wearing an intricately worked gold necklace" width="1672" height="941" fetchpriority="high">
   <div class="hero-copy">
-    <p class="eyebrow"><span></span> THE HERITAGE EDIT</p>
+    <p class="eyebrow"><span></span> <span id="featured-eyebrow">THE HERITAGE EDIT</span></p>
     <h1 id="hero-title">Gold, with<br><i>a story to tell.</i></h1>
-    <p>From the first pair of jhumkas to the necklace you’ll wear on your wedding day.</p>
-    <a class="button cream" href="#collections">Explore collections <span aria-hidden="true">↗</span></a>
+    <p id="featured-intro">From the first pair of jhumkas to the necklace you’ll wear on your wedding day.</p>
+    <a id="hero-link" class="button cream" href="#collections"><span id="hero-link-label">Explore collections</span> <span aria-hidden="true">↗</span></a>
   </div>
-  <a class="hero-index" href="#bridal"><span>01</span><span>SWAROOP / HERITAGE</span></a>
+  <div class="hero-gallery" role="group" aria-label="Featured campaigns">
+    <button type="button" id="previous-hero" aria-label="Previous campaign" aria-controls="featured-photo">←</button>
+    <div class="hero-indicator"><span id="campaign-count" aria-live="polite">01 / 03</span><span id="campaign-name">Heritage</span></div>
+    <button type="button" id="next-hero" aria-label="Next campaign" aria-controls="featured-photo">→</button>
+  </div>
 </section>
 <section id="collections" class="wrap collection">
   <div class="section-heading"><div><p class="eyebrow dark"><span></span> THE COLLECTIONS</p><h2>Find your next favourite.</h2></div><p>Start with a piece you love, or explore by occasion.</p></div>
   <div class="filters" role="group" aria-label="Filter jewellery"><button class="selected" type="button" data-filter="all" aria-pressed="true">All designs</button><button type="button" data-filter="gold" aria-pressed="false">Gold</button><button type="button" data-filter="diamond" aria-pressed="false">Diamonds</button><button type="button" data-filter="bridal" aria-pressed="false">Bridal</button><button type="button" data-filter="everyday" aria-pressed="false">Everyday</button></div>
-  <p id="filter-status" class="visually-hidden" role="status">6 designs</p>
+  <p id="filter-status" class="visually-hidden" role="status">9 designs</p>
   <div class="grid">
     <article class="card" data-tags="gold bridal"><button class="design" type="button" data-id="temple" aria-label="View Heritage Gold"><img src="assets/07-gold-necklace-still-life.webp" alt="Gold necklace and earrings on textured charcoal stone" width="1672" height="941" loading="lazy"><span class="number">01</span><span class="card-text"><strong>Heritage Gold</strong><span>Necklaces &amp; sets</span></span><span class="arrow" aria-hidden="true">↗</span></button></article>
     <article class="card" data-tags="diamond everyday"><button class="design" type="button" data-id="rings" aria-label="View Diamond Rings"><img src="assets/08-diamond-rings-still-life.webp" alt="Two diamond rings resting on travertine and satin" width="1672" height="941" loading="lazy"><span class="number">02</span><span class="card-text"><strong>Diamond Rings</strong><span>Solitaires &amp; clusters</span></span><span class="arrow" aria-hidden="true">↗</span></button></article>
@@ -41,13 +45,27 @@
     <article class="card" data-tags="everyday gold"><button class="design" type="button" data-id="day" aria-label="View Everyday Gold"><img src="assets/03-ivory-everyday.webp" alt="Woman in ivory wearing a delicate gold chain and hoops" width="1672" height="941" loading="lazy"><span class="number">04</span><span class="card-text"><strong>Everyday Gold</strong><span>Fine chains &amp; hoops</span></span><span class="arrow" aria-hidden="true">↗</span></button></article>
     <article class="card" data-tags="gold bridal"><button class="design" type="button" data-id="jhumka" aria-label="View Signature Jhumkas"><img src="assets/09-jhumka-portrait.webp" alt="Close-up of a gold jhumka against coral silk" width="1672" height="941" loading="lazy"><span class="number">05</span><span class="card-text"><strong>Signature Jhumkas</strong><span>Earrings &amp; drops</span></span><span class="arrow" aria-hidden="true">↗</span></button></article>
     <article class="card" data-tags="gold everyday"><button class="design" type="button" data-id="bangles" aria-label="View Gold Bangles"><img src="assets/10-bangles-and-hands.webp" alt="Hands with sculpted gold bangles and a sienna silk cuff" width="1672" height="941" loading="lazy"><span class="number">06</span><span class="card-text"><strong>Gold Bangles</strong><span>Singles &amp; stacks</span></span><span class="arrow" aria-hidden="true">↗</span></button></article>
+    <article class="card" data-tags="diamond everyday"><button class="design" type="button" data-id="diamond-drops" aria-label="View Diamond Drops"><img src="assets/11-diamond-drop.webp" alt="Fine diamond chandelier earrings on a pale ledge with blush silk" width="1672" height="941" loading="lazy"><span class="number">07</span><span class="card-text"><strong>Diamond Drops</strong><span>Earrings &amp; evening wear</span></span><span class="arrow" aria-hidden="true">↗</span></button></article>
+    <article class="card" data-tags="gold everyday"><button class="design" type="button" data-id="kadas" aria-label="View Heirloom Kadas"><img src="assets/12-heirloom-bracelet.webp" alt="Two carved gold kadas against dark jade plaster" width="1672" height="941" loading="lazy"><span class="number">08</span><span class="card-text"><strong>Heirloom Kadas</strong><span>Carved gold cuffs</span></span><span class="arrow" aria-hidden="true">↗</span></button></article>
+    <article class="card" data-tags="bridal everyday"><button class="design" type="button" data-id="pearls" aria-label="View Pearls in Bloom"><img src="assets/13-pearls-in-bloom.webp" alt="Cream pearls on mauve stone beside a jasmine flower" width="1672" height="941" loading="lazy"><span class="number">09</span><span class="card-text"><strong>Pearls in Bloom</strong><span>Pearls &amp; occasion wear</span></span><span class="arrow" aria-hidden="true">↗</span></button></article>
   </div>
 </section>
 <section id="bridal" class="feature">
   <img src="assets/05-sandstone-kundan.webp" alt="A woman in rust silk wearing a kundan pendant in soft sandstone tones" width="1672" height="941" loading="lazy">
   <div><p class="eyebrow"><span></span> FOR THE WEDDING DAYS</p><h2>From the first<br><i>ceremony onward.</i></h2><p>A pendant for the mehendi, a choker for the wedding, and pieces you’ll find reasons to wear again.</p><a class="button cream" href="#collections" data-jump-filter="bridal">Explore bridal <span aria-hidden="true">↗</span></a></div>
 </section>
-<section id="studio" class="wrap studio"><div><p class="eyebrow dark"><span></span> THE SWAROOP WAY</p><h2>Jewellery that still<br>feels like you.</h2></div><p>Wear a simple gold chain on a quiet morning. Stack bangles when it’s time to celebrate. Mix what feels right and keep a shortlist of the pieces you’d like to see together.</p></section>
+<section id="studio" class="wrap edit-studio" aria-labelledby="studio-title">
+  <figure class="studio-picture">
+    <img src="assets/14-rich-green-studio.webp" alt="Profile of a woman in bottle-green silk wearing a detailed gold necklace" width="1672" height="941" loading="lazy">
+    <figcaption>SWAROOP / STUDIO PORTRAIT</figcaption>
+  </figure>
+  <div class="studio-copy">
+    <p class="eyebrow dark"><span></span> THE SWAROOP WAY</p>
+    <h2 id="studio-title">Jewellery that still feels like you.</h2>
+    <p>Wear a simple gold chain on a quiet morning. Stack bangles when it’s time to celebrate. Mix what feels right and keep a shortlist of the pieces you’d like to see together.</p>
+    <a class="button outline" href="#collections" data-jump-filter="everyday">Explore everyday jewellery <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
 <section id="shortlist" class="wrap short">
   <div class="short-copy"><p class="eyebrow dark"><span></span> KEEP WHAT YOU LOVE</p><h2>Your shortlist</h2><p>Save designs as you browse. Your shortlist stays in this browser.</p><button type="button" id="copy-list" class="button outline" disabled>Copy shortlist</button><p class="copy-status" id="copy-status" role="status"></p></div>
   <ul id="saved-list" class="saved-list"><li class="empty">No saved designs yet. Open a design to save it here.</li></ul>
